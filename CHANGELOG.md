@@ -4,6 +4,14 @@ Readable release history for Blind Designer (renamed from Transversion at 0.2.0)
 section is its Forgejo release note, taken from this file by the release
 workflow.
 
+## 0.21.4
+
+- The Microsoft Store copy saves your brush library. Its program
+  folder is read-only, so brushes are kept in your user profile
+  instead.
+- In the Microsoft Store copy, Check for Updates opens the Store's
+  updates page, because the Store installs its updates.
+
 ## 0.21.3
 
 - Release publishing uses the GitHub CLI to retrieve the signed Windows

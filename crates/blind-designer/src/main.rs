@@ -3077,8 +3077,16 @@ fn speak_added(win: &Win, state: &State, layer: usize, index: usize) {
 }
 
 /// The brush library's file: beside the executable, so it travels
-/// with the app and survives design files coming and going.
+/// with the app and survives design files coming and going. A Microsoft
+/// Store copy cannot write there, so it uses the user's `AppData` folder.
 fn brush_file_path() -> std::path::PathBuf {
+	if ship_shape::store_install() {
+		if let Some(data) = std::env::var_os("APPDATA") {
+			let folder = std::path::Path::new(&data).join("Blind Designer");
+			let _ = std::fs::create_dir_all(&folder);
+			return folder.join("blind-designer-brushes.txt");
+		}
+	}
 	match std::env::current_exe() {
 		Ok(exe) => exe.with_file_name("blind-designer-brushes.txt"),
 		Err(_) => std::path::PathBuf::from("blind-designer-brushes.txt"),

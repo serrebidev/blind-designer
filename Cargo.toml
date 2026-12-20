@@ -9,4 +9,4 @@ license = "MIT"
 [patch.crates-io]
 # ship-shape fork: configurable API base URL for
 # Forgejo-hosted releases (upstream: accessware/ship-shape).
-ship-shape = { git = "https://git.serrebiradio.com/serrebi/ship-shape", rev = "b04d6072f0164b17c601729082895fb147446e26" }
+ship-shape = { git = "https://git.serrebiradio.com/serrebi/ship-shape", rev = "6dd1acb3df332b5bf3394db3eaaeda5e2f05cc8f" }
